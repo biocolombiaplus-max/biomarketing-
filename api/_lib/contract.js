@@ -38,6 +38,8 @@ function cleanContract(b, prev = {}) {
     notes: cleanText(b.notes, 600),
     products: cleanText(b.products, 40),
     exception: b.exception === true,
+    seller: cleanText(b.seller, 40),
+    commission: Math.max(0, Math.min(100, Number(b.commission) || 0)),
     scope: String(b.scope || '').replace(/[\u0000-\u0008\u000b-\u001f<>]/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 1500),
     client,
     provider: { name: cleanText(p.name, 80) || 'Bio Marketing', doc: cleanText(p.doc, 30), city: cleanText(p.city, 50) || 'Cúcuta', phone: cleanText(p.phone, 20) || '350 545 7420', email: cleanText(p.email, 90), llave: cleanText(p.llave, 40) || '@OTO262', holder: cleanText(p.holder, 60) || 'Juan Cáceres' },

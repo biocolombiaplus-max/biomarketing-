@@ -150,6 +150,10 @@ h2 + .lead{margin-top:16px}
 .hero::before{content:'';position:absolute;width:780px;height:780px;right:-260px;top:-220px;border-radius:50%;background:radial-gradient(circle,#FFD1E8 0%,rgba(255,209,232,0) 65%);z-index:-1}
 .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
 @media(max-width:1000px){.hero-grid{grid-template-columns:1fr;gap:56px}}
+.vend-chip{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:0 0 14px;padding:8px 16px 8px 8px;border-radius:18px;background:linear-gradient(135deg,#1B0B2B,#3A1258);color:#fff;box-shadow:0 14px 34px -14px rgba(58,18,88,.6);font-size:.88rem}
+.vend-chip .vc-av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.05rem;background:linear-gradient(135deg,var(--fuchsia),#FFB800);box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.vend-chip b{color:var(--yellow)}.vend-chip small{display:block;font-size:.72rem;color:rgba(255,255,255,.7);font-weight:600}
+.vend-chip i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#22C55E;display:grid;place-items:center;font-size:.7rem;font-weight:900;margin-left:4px}
 .badge-row{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 16px 6px 6px;font-size:.86rem;font-weight:600;color:var(--ink2);box-shadow:var(--sh);margin-bottom:24px}
 .badge-row b{background:var(--fuchsia);color:#fff;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.04em}
 .hero h1{font-size:clamp(2.7rem,6vw,5rem);margin-bottom:24px}
@@ -1030,6 +1034,7 @@ footer a:hover{color:var(--fuchsia)}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
+      <div class="vend-chip" id="vendChip" hidden><span class="vc-av"></span><span>Te está asesorando <b></b><small>Asesoría personalizada · Bio Marketing</small></span><i>✓</i></div>
       <div class="badge-row"><b>SOLO 2 CUPOS</b> por día para garantizar tu entrega</div>
       <h1>Tu página web lista <span class="mark it">hoy</span>. <span class="fx">La pagas al recibirla.</span></h1>
       <p class="lead">Vende más por internet con una <strong>tienda virtual o página web profesional</strong> para tu negocio en Colombia. La entregamos <strong>el mismo día</strong><span class="hm">, con carrito, pago contra entrega, tarjetas y PSE,</span> y <strong>solo la pagas cuando la recibes a tu entera satisfacción</strong>.</p>
@@ -1816,7 +1821,17 @@ footer a:hover{color:var(--fuchsia)}
     mensual: 'Quiero el *Plan Mensual*: tienda gratis + USD 25 al mes (permanencia de 12 meses)'
   };
   Object.keys(CTX).forEach(function(k){ MSG[k] = 'Hola Bio Marketing 👋 ' + CTX[k] + '. ¿Me pueden asesorar?'; });
-  function waLink(text){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
+  var VEND = (function(){
+    var q = new URLSearchParams(location.search), c = (q.get('v') || q.get('asesor') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20), o = null;
+    try{ if(c){ o = { c: c, t: Date.now() }; localStorage.setItem('bm_vend', JSON.stringify(o)); } else { o = JSON.parse(localStorage.getItem('bm_vend') || 'null'); if(o && Date.now() - o.t > 30 * 864e5) o = null; } }catch(e){ o = c ? { c: c } : null; }
+    return o ? o.c : '';
+  })();
+  var VEND_NAME = VEND ? VEND.charAt(0).toUpperCase() + VEND.slice(1) : '';
+  if(VEND){
+    var vc = document.getElementById('vendChip');
+    if(vc){ vc.querySelector('.vc-av').textContent = VEND_NAME.charAt(0); vc.querySelector('b').textContent = VEND_NAME; vc.hidden = false; }
+  }
+  function waLink(text){ if(VEND && text.indexOf('🤝') < 0) text += '\n\n🤝 Me atendió: *' + VEND_NAME + '* (código ' + VEND.toUpperCase() + ')'; return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
   document.querySelectorAll('a.wa').forEach(function(a){ var key = a.getAttribute('data-msg') || 'general'; a.href = waLink(MSG[key] || MSG.general); });
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a.wa'); if(!a) return;
@@ -2074,14 +2089,14 @@ footer a:hover{color:var(--fuchsia)}
       else if(/google/.test(us + ref)) src = 'Google';
       else src = ref || us ? 'Otro' : 'Directo';
       var w = Math.min(screen.width, innerWidth);
-      s = { sid: rid(), start: Date.now(), step: 0, src: src, cmp: q.get('utm_campaign') || '', dev: /iPad|Tablet/i.test(navigator.userAgent) || (w >= 600 && w < 1024 && 'ontouchstart' in window) ? 'tablet' : (w < 600 ? 'mobile' : 'desktop'), plan: '' };
+      s = { sid: rid(), start: Date.now(), step: 0, src: src, cmp: q.get('utm_campaign') || '', vend: (q.get('v') || q.get('asesor') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20), dev: /iPad|Tablet/i.test(navigator.userAgent) || (w >= 600 && w < 1024 && 'ontouchstart' in window) ? 'tablet' : (w < 600 ? 'mobile' : 'desktop'), plan: '' };
     }
     function save(){ s.last = Date.now(); try{ sessionStorage.setItem('bm_s', JSON.stringify(s)); }catch(e){} }
     function step(n, plan){
       if(plan) s.plan = plan;
       if(n <= s.step && !plan) return save();
       s.step = Math.max(s.step, n); save();
-      post('/api/public/track', { sid: s.sid, start: s.start, step: s.step, src: s.src, cmp: s.cmp, dev: s.dev, plan: s.plan, from: s.from || '' });
+      post('/api/public/track', { sid: s.sid, start: s.start, step: s.step, src: s.src, cmp: s.cmp, vend: s.vend || (typeof VEND === 'string' ? VEND : ''), dev: s.dev, plan: s.plan, from: s.from || '' });
     }
     save();
     return { step: step, get: function(){ return s; } };
@@ -2093,7 +2108,7 @@ footer a:hover{color:var(--fuchsia)}
   function contact(){ try{ return JSON.parse(localStorage.getItem('bm_contact') || 'null'); }catch(e){ return null; } }
   function cleanPhone(p){ var d = String(p || '').replace(/\D/g, ''); if(d.length === 12 && d.slice(0, 2) === '57') d = d.slice(2); return d; }
   function sendLead(c, o){
-    var s = VS.get(), lead = { id: rid(), name: c.name, phone: '57' + c.phone, city: c.city || '', from: o.from || (o.mode === 'pay' ? 'pago' : ''), plan: o.plan || '', amount: o.amount || 0, kind: o.mode === 'pay' ? 'pago' : 'whatsapp', status: o.mode === 'pay' ? 'pago_iniciado' : 'whatsapp', src: s.src, cmp: s.cmp, sid: s.sid, created: Date.now(), website: document.getElementById('lmHp').value };
+    var s = VS.get(), lead = { id: rid(), name: c.name, phone: '57' + c.phone, city: c.city || '', from: o.from || (o.mode === 'pay' ? 'pago' : ''), plan: o.plan || '', amount: o.amount || 0, kind: o.mode === 'pay' ? 'pago' : 'whatsapp', status: o.mode === 'pay' ? 'pago_iniciado' : 'whatsapp', src: s.src, cmp: s.cmp, vend: VEND, sid: s.sid, created: Date.now(), website: document.getElementById('lmHp').value };
     post('/api/public/lead', lead);
     if(o.mode === 'pay'){ try{ localStorage.setItem('bm_lead_pago', JSON.stringify(lead)); }catch(e){} }
     VS.step(o.mode === 'pay' ? 5 : 4, o.plan);
@@ -2268,7 +2283,7 @@ footer a:hover{color:var(--fuchsia)}
       err.textContent = '';
       try{ localStorage.setItem('bm_contact', JSON.stringify(c)); }catch(x){}
       var s = VS.get(), need = [ans.biz, ans.qty, ans.pay].filter(Boolean).join(' · ');
-      post('/api/public/lead', { id: rid(), name: c.name, phone: '57' + c.phone, city: c.city, from: 'cotiza', need: need, plan: ans.plan, amount: PRICES[ans.plan], kind: 'whatsapp', status: 'whatsapp', src: s.src, cmp: s.cmp, sid: s.sid, created: Date.now() });
+      post('/api/public/lead', { id: rid(), name: c.name, phone: '57' + c.phone, city: c.city, from: 'cotiza', vend: VEND, need: need, plan: ans.plan, amount: PRICES[ans.plan], kind: 'whatsapp', status: 'whatsapp', src: s.src, cmp: s.cmp, sid: s.sid, created: Date.now() });
       s.from = 'cotiza'; VS.step(4, ans.plan);
       bmTrack('Lead', { content_name: 'Cotizador · Plan ' + ans.plan, value: PRICES[ans.plan], currency: 'COP' });
       var L = ['¡Hola Bio Marketing! 👋 Hice el *cotizador* de su página y quiero mi cotización 📝', '', '📋 *Mis datos*', '👤 Nombre: ' + c.name, '📱 WhatsApp: ' + prettyTel(c.phone), '📍 Ciudad: ' + (c.city || ''), '',

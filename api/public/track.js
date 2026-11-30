@@ -19,6 +19,7 @@ module.exports = handler({
       st: Math.max(1, Math.min(6, parseInt(b.step, 10) || 1)),
       src: SOURCES.includes(b.src) ? b.src : 'Otro',
       cmp: cleanText(b.cmp, 60),
+      vend: String(b.vend || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20),
       dev: b.dev === 'mobile' ? 'mobile' : b.dev === 'tablet' ? 'tablet' : 'desktop',
       plan: cleanText(b.plan, 30),
       from: String(b.from || '').replace(/[^a-z]/g, '').slice(0, 20),

@@ -44,5 +44,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/a/:code",
+      "destination": "/?v=:code&utm_source=whatsapp&utm_medium=asesor&utm_campaign=asesor_:code",
+      "permanent": false
+    }
   ]
 }

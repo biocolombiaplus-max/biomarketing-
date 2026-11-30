@@ -56,6 +56,12 @@ module.exports = handler({
           // los nuevos valores quedan como precio de la próxima renovación
           items.forEach((it) => { const o = c.items.find((x) => x.cycle === cy && x.name === it.name); if (o) o.renewPrice = it.price; });
         }
+      } else if (b.action === 'commission') {
+        // asesor(a) y comisión: se pueden ajustar aunque el contrato ya esté firmado (no salen en el documento del cliente)
+        if (b.seller !== undefined) c.seller = cleanText(b.seller, 40);
+        if (b.commission !== undefined) c.commission = Math.max(0, Math.min(100, Number(b.commission) || 0));
+        if (b.paid === true) c.commPaidAt = new Date().toISOString();
+        if (b.paid === false) delete c.commPaidAt;
       } else if (b.action === 'unpay') {
         delete c.payment; delete c.paidAt; c.status = c.deliveredAt ? 'entregado' : 'firmado';
       } else throw new HttpError(400, 'Acción inválida.');

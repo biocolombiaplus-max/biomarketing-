@@ -31,6 +31,7 @@ module.exports = handler({
       src: cleanText(b.src, 20),
       from: String(b.from || prev.from || '').replace(/[^a-z]/g, '').slice(0, 20),
       cmp: cleanText(b.cmp, 60),
+      vend: String(b.vend || prev.vend || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20),
       sid: String(b.sid || '').replace(/[^a-z0-9]/g, '').slice(0, 24),
       ref: cleanText(b.ref, 40),
       city: cleanText(b.city, 40) || prev.city || cleanText(h('x-vercel-ip-city'), 40),
