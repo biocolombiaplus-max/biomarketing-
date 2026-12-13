@@ -156,7 +156,7 @@ h2 + .lead{margin-top:16px}
 .vend-chip i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#22C55E;display:grid;place-items:center;font-size:.7rem;font-weight:900;margin-left:4px}
 .badge-row{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 16px 6px 6px;font-size:.86rem;font-weight:600;color:var(--ink2);box-shadow:var(--sh);margin-bottom:24px}
 .badge-row b{background:var(--fuchsia);color:#fff;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.04em}
-.hero h1{font-size:clamp(2.7rem,6vw,5rem);margin-bottom:24px}
+.hero h1{font-size:clamp(2.7rem,5vw,4.3rem);margin-bottom:22px}
 .hero h1 .it{font-size:1.08em}
 .hero .lead{font-size:1.17rem;margin-bottom:30px}
 .hero .lead strong{color:var(--ink)}
@@ -994,6 +994,66 @@ footer a:hover{color:var(--fuchsia)}
 .loader{position:fixed;inset:0;background:rgba(255,247,251,.94);z-index:150;display:none;place-items:center;text-align:center}
 .loader.show{display:grid}
 .loader .sp{width:52px;height:52px;border-radius:50%;border:4px solid var(--pink);border-top-color:var(--fuchsia);animation:rot .9s linear infinite;margin:0 auto 16px}
+/* ===== PRIMER PANTALLAZO (celular primero) ===== */
+.m-only{display:none!important}
+.hero-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:-8px 0 24px}
+.hero-price span{font-size:.9rem;font-weight:700;color:var(--ink3)}
+.hero-price b{font-family:var(--display);font-size:2.4rem;letter-spacing:-.04em;line-height:1}
+.hero-price em{font-style:normal;font-size:.8rem;font-weight:800;color:#0B7A3B;background:#DCFCE7;padding:5px 12px;border-radius:99px}
+@media(min-width:561px){.hero .trust .from,.hero .trust .sep{display:none}}
+.hero-sec{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;color:var(--ink);padding:10px 6px}
+.hero-sec span{color:var(--fuchsia)}
+@media(max-width:560px){
+  .m-only{display:revert!important}
+  .d-only{display:none!important}
+  /* barra superior: una sola línea */
+  .topbar{padding:6px 12px}
+  .tb-in{flex-wrap:nowrap;gap:10px}
+  .tb-txt{font-size:.74rem;white-space:nowrap}.tb-txt em{display:none!important}.tb-txt b{display:inline!important}
+  .tb-n{min-width:26px;height:24px;font-size:.84rem;border-radius:6px}.tb-l{display:none}.tb-sep{margin-top:0;font-size:.8rem}
+  /* menú: más limpio */
+  .nav .wrap{height:60px}.brand img{width:34px;height:34px}.brand{font-size:1.08rem}.brand small{font-size:.56rem}
+  .btn-login{display:none!important}
+  .nav-r .btn-sm{padding:9px 14px;font-size:.86rem}
+  /* hero */
+  .hero{padding:20px 0 34px}
+  .hero::before{width:420px;height:420px;right:-200px;top:-140px}
+  .badge-row{margin-bottom:14px;font-size:.74rem;padding:4px 12px 4px 4px;gap:8px}.badge-row b{font-size:.68rem;padding:3px 9px}
+  .vend-chip{margin-bottom:10px;padding:6px 14px 6px 6px;font-size:.8rem}.vend-chip .vc-av{width:32px;height:32px}
+  .hero h1{font-size:2.18rem;line-height:1.04;margin-bottom:12px}
+  .hero .lead.m-only{display:block!important;font-size:1rem;line-height:1.5;margin-bottom:14px;color:var(--ink2)}
+  .hero-price{gap:8px;margin:0 0 16px}
+  .hero-price span{font-size:.82rem;font-weight:700;color:var(--ink3)}
+  .hero-price b{font-family:var(--display);font-size:1.9rem;letter-spacing:-.04em;line-height:1}
+  .hero-price em{font-style:normal;font-size:.74rem;font-weight:800;color:#0B7A3B;background:#DCFCE7;padding:4px 10px;border-radius:99px}
+  .hero-ctas{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+  .hero-ctas .hc-quiz{display:none}
+  .hero-ctas .btn-wa{width:100%;padding:17px 20px;font-size:1.04rem}
+  .hero-sec{display:flex!important}
+  .hero-micro{margin:0 0 6px;gap:6px 12px;font-size:.76rem;justify-content:center;flex-wrap:nowrap;white-space:nowrap}
+  .hero .trust{display:none}
+  .hero-grid{gap:18px}
+  .visual{max-width:330px}
+  .hero-demo.m-only{display:flex!important;margin:6px auto 0;width:100%}
+}
+@media(max-width:560px){
+  /* planes: uno por pantalla, se desliza */
+  .pl-hint{display:block!important;text-align:center;font-size:.82rem;font-weight:800;color:var(--fuchsia);margin:18px 0 0}
+  .plans{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:26px 20px 8px;scrollbar-width:none;max-width:none;align-items:flex-start;-webkit-overflow-scrolling:touch}
+  .plans::-webkit-scrollbar{display:none}
+  .plans .plan{flex:0 0 86%;scroll-snap-align:center;min-width:0}
+  .plans .plan{padding:32px 22px 24px}.plans .price .amt{font-size:2.9rem}
+  .pl-dots{display:flex!important;justify-content:center;gap:8px;margin:12px 0 6px}
+  .pl-dots i{width:8px;height:8px;border-radius:99px;background:var(--line2);transition:.3s;cursor:pointer}
+  .pl-dots i.on{width:26px;background:var(--fuchsia)}
+  /* menos scroll: lo que no ayuda a decidir en celular */
+  .gal{display:none}
+  .vm-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -20px;padding:4px 20px 10px;scrollbar-width:none}
+  .vm-grid::-webkit-scrollbar{display:none}
+  .vm-grid .vm{flex:0 0 78%;scroll-snap-align:center}
+  .dom .browser{display:none}
+}
+@media(max-width:360px){.hero h1{font-size:1.95rem}.hero-micro{font-size:.7rem;gap:8px}}
 </style>
 </head>
 <body>
@@ -1037,13 +1097,16 @@ footer a:hover{color:var(--fuchsia)}
       <div class="vend-chip" id="vendChip" hidden><span class="vc-av"></span><span>Te está asesorando <b></b><small>Asesoría personalizada · Bio Marketing</small></span><i>✓</i></div>
       <div class="badge-row"><b>SOLO 2 CUPOS</b> por día para garantizar tu entrega</div>
       <h1>Tu página web lista <span class="mark it">hoy</span>. <span class="fx">La pagas al recibirla.</span></h1>
-      <p class="lead">Vende más por internet con una <strong>tienda virtual o página web profesional</strong> para tu negocio en Colombia. La entregamos <strong>el mismo día</strong><span class="hm">, con carrito, pago contra entrega, tarjetas y PSE,</span> y <strong>solo la pagas cuando la recibes a tu entera satisfacción</strong>.</p>
+      <p class="lead m-only">Tienda virtual o página web con <strong>carrito</strong> y pagos por <strong>Nequi, tarjeta, PSE o contra entrega</strong>. Tus clientes compran solos, 24/7.</p>
+      <div class="hero-price"><span>Desde</span><b>$198.000</b><em>Pago único · $0 hoy</em></div>
+      <p class="lead d-only">Vende más por internet con una <strong>tienda virtual o página web profesional</strong> para tu negocio en Colombia. La entregamos <strong>el mismo día</strong><span class="hm">, con carrito, pago contra entrega, tarjetas y PSE,</span> y <strong>solo la pagas cuando la recibes a tu entera satisfacción</strong>.</p>
       <div class="hero-ctas">
-        <a href="#cotizar" class="btn btn-main"><span>Quiero mi página hoy</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#cotizar" class="btn btn-main hc-quiz"><span>Quiero mi página hoy</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-wa wa" data-msg="hero" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg><span>Separar mi cupo de hoy</span></a>
+        <a href="#planes" class="hero-sec m-only">Ver planes y precios <span>↓</span></a>
       </div>
-      <p class="hero-micro"><span>🛡️ $0 por adelantado</span><span>⚡ Lista el mismo día</span><span>🎯 Solo 2 cupos diarios</span></p>
-      <a href="demo.html" class="hero-demo"><span class="hd-ic">👀</span><span><b>Mira una tienda de tu sector en vivo</b><small>Demo interactiva con tienda + panel administrativo</small></span><span class="hd-go">→</span></a>
+      <p class="hero-micro"><span>🛡️ $0 por adelantado</span><span>⚡ Lista hoy</span><span>✍️ Acuerdo firmado</span></p>
+      <a href="demo.html" class="hero-demo d-only"><span class="hd-ic">👀</span><span><b>Mira una tienda de tu sector en vivo</b><small>Demo interactiva con tienda + panel administrativo</small></span><span class="hd-go">→</span></a>
       <div class="trust">
         <div class="from"><small>Desde</small><strong>$198.000</strong></div>
         <div class="sep"></div>
@@ -1089,6 +1152,7 @@ footer a:hover{color:var(--fuchsia)}
       <div class="sticker s1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-bag"/></svg></div><div><b>¡Nuevo pedido!</b><small id="f1t">Tenis Runner · $189.900</small></div></div>
       <div class="sticker s2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><use href="#i-truck"/></svg></div><div><b>Guía generada</b><small>Enviado a Medellín</small></div></div>
     </div>
+    <a href="demo.html" class="hero-demo m-only"><span class="hd-ic">👀</span><span><b>Mira una tienda de tu sector en vivo</b><small>Toca y recórrela: tienda + panel de pedidos</small></span><span class="hd-go">→</span></a>
   </div>
 </section>
 
@@ -1318,7 +1382,8 @@ footer a:hover{color:var(--fuchsia)}
       <div class="urgency">🔥 Solo 2 cupos por día · los de hoy cierran en <span class="cd" id="cd"><span>00h</span><span>00m</span><span>00s</span></span></div>
     </div>
 
-    <div class="plans">
+    <div class="pl-hint m-only">👉 Desliza para ver los 3 planes</div>
+    <div class="plans" id="plansTrack">
       <!-- PLAN 1 -->
       <article class="plan rv" id="plan-emprende" data-plan="Emprende" data-price="198000">
         <div class="ribbon r-y">⚡ Lista HOY</div>
@@ -1388,6 +1453,7 @@ footer a:hover{color:var(--fuchsia)}
         <div class="paylogos">Pago seguro <span>VISA</span><span>MC</span><span>PSE</span><span>ePayco</span></div>
       </article>
     </div>
+    <div class="pl-dots m-only" id="plDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
 
     <details class="cmpz rv">
       <summary><span>📊</span> Comparar planes lado a lado <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -2319,6 +2385,18 @@ footer a:hover{color:var(--fuchsia)}
     cp.hidden = false; badge.hidden = false;
   });
 
+  /* ===================== CARRUSEL DE PLANES (celular) ===================== */
+  (function(){
+    var t = document.getElementById('plansTrack'), d = document.getElementById('plDots'); if(!t || !d) return;
+    var dots = d.querySelectorAll('i'), raf = 0;
+    t.addEventListener('scroll', function(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(function(){
+      var c = t.scrollLeft + t.clientWidth / 2, best = 0, bd = 1e9;
+      [].forEach.call(t.children, function(el, i){ var m = Math.abs(el.offsetLeft + el.offsetWidth / 2 - c); if(m < bd){ bd = m; best = i; } });
+      [].forEach.call(dots, function(x, i){ x.classList.toggle('on', i === best); });
+    }); }, { passive: true });
+    [].forEach.call(dots, function(x, i){ x.addEventListener('click', function(){ var el = t.children[i]; t.scrollTo({ left: el.offsetLeft - (t.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' }); }); });
+  })();
+
   /* ===================== TEMPORADA NAVIDAD (automática) ===================== */
   (function(){
     var d = new Date(), y = d.getFullYear(), start = new Date(y, 10, 15), xmas = new Date(y, 11, 24, 23, 59);
@@ -2326,7 +2404,7 @@ footer a:hover{color:var(--fuchsia)}
     var days = Math.ceil((new Date(y, 11, 24) - new Date(y, d.getMonth(), d.getDate())) / 864e5);
     var tag = document.querySelector('.tb-tag'); if(tag) tag.innerHTML = '<i></i>🎄 Especial Navidad';
     var br = document.querySelector('.badge-row');
-    if(br) br.innerHTML = '<b>🎄 Navidad</b><span>Vende más antes del 24' + (days > 0 ? ' · <span class="xmas-chip">faltan ' + days + ' día' + (days === 1 ? '' : 's') + '</span>' : '') + '</span>';
+    if(br) br.innerHTML = '<b>🎄 Navidad</b><span><span class="d-only">Vende más antes del 24 · </span><span class="m-only">Vende antes del 24 · </span>' + (days > 0 ? '<span class="xmas-chip">faltan ' + days + ' día' + (days === 1 ? '' : 's') + '</span>' : '') + '</span>';
   })();
 
   document.getElementById('yr').textContent = new Date().getFullYear();
